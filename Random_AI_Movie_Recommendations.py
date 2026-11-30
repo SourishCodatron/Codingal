@@ -4,6 +4,12 @@ from colorama import init, Fore
 init(autoreset=True)
 
 url = "https://huggingface.co/spaces/elw354/Deploy-IMDB/resolve/main/imdb_top_1000.csv"
+try: 
+    df = pd.read_csv(url)
+except FileNotFoundError:
+    print(Fore.RED + "Error: The file 'imdb_top_1000.csv' was not found."); 
+    raise SystemExit
+genres = sorted({g.strip() for xs in df["Genre"].dropna().str.split(", ") for g in xs})
 
 def random_choice():
     random.choice(url)
@@ -30,13 +36,6 @@ def random_choice():
             print(Fore.RED + recs + "\n") if isinstance(recs, str) else show(recs, name)
         else:
             print(Fore.RED + "Invalid choice. Try again.\n")
-
-try: 
-    df = pd.read_csv(url)
-except FileNotFoundError:
-    print(Fore.RED + "Error: The file 'imdb_top_1000.csv' was not found."); 
-    raise SystemExit
-genres = sorted({g.strip() for xs in df["Genre"].dropna().str.split(", ") for g in xs})
 
 def recommend(genre=None, mood=None, rating=None, n=5):
     d = df
@@ -103,13 +102,13 @@ while True:
         print(Fore.RED + "Invalid, Try Again")
         continue
 
-a = input(Fore.YELLOW + "\nWould you like more recommendations? (yes/no): ").strip().lower()
-if a == "no":
-        print(Fore.GREEN + f"\nEnjoy your movie picks, {name}! 🎬🍿\n")
-        
-elif a == "yes":
-        recs = recommend(genre=genre, mood=mood, rating=rating, n=5)
-        print(Fore.RED + recs + "\n") if isinstance(recs, str) else show(recs, name)
-else:
-        print(Fore.RED + "Invalid choice. Try again.\n")
-        
+    a = input(Fore.YELLOW + "\nWould you like more recommendations? (yes/no): ").strip().lower()
+    if a == "no":
+            print(Fore.GREEN + f"\nEnjoy your movie picks, {name}! 🎬🍿\n")
+            
+    elif a == "yes":
+            recs = recommend(genre=genre, mood=mood, rating=rating, n=5)
+            print(Fore.RED + recs + "\n") if isinstance(recs, str) else show(recs, name)
+    else:
+            print(Fore.RED + "Invalid choice. Try again.\n")
+            
