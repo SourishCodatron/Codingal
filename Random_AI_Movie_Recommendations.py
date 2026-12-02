@@ -92,11 +92,11 @@ while True:
         print(f"{Fore.BLUE}\nFinding movies for {name}", end="", flush=True); dots()
         recs = recommend(genre=genre, mood=mood, rating=rating, n=5)
         print(Fore.RED + recs + "\n") if isinstance(recs, str) else show(recs, name)
-        break
+        
         
     elif choicee == "random":
         random_choice()
-        break
+        
 
     else:
         print(Fore.RED + "Invalid, Try Again")
