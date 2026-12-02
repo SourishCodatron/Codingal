@@ -93,10 +93,8 @@ while True:
         recs = recommend(genre=genre, mood=mood, rating=rating, n=5)
         print(Fore.RED + recs + "\n") if isinstance(recs, str) else show(recs, name)
         
-        
     elif choicee == "random":
         random_choice()
-        
 
     else:
         print(Fore.RED + "Invalid, Try Again")
@@ -105,7 +103,7 @@ while True:
     a = input(Fore.YELLOW + "\nWould you like more recommendations? (yes/no): ").strip().lower()
     if a == "no":
             print(Fore.GREEN + f"\nEnjoy your movie picks, {name}! 🎬🍿\n")
-            
+            break
     elif a == "yes":
             recs = recommend(genre=genre, mood=mood, rating=rating, n=5)
             print(Fore.RED + recs + "\n") if isinstance(recs, str) else show(recs, name)
