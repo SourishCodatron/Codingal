@@ -54,9 +54,9 @@ def score(player_score, ai_score, result):
 
 
 def rules():
-    print(Fore.GREEN + "Play rock, paper, or scissors")
-    print(Fore.GREEN + "You will play against an AI")
-    print(Fore.GREEN + "The maximum points are 5")
+    print(Fore.GREEN + "1. Play rock, paper, or scissors")
+    print(Fore.GREEN + "2. You will play against an AI")
+    print(Fore.GREEN + "3. The maximum points are 5")
 
 
 def max_points(player_score, ai_score):
@@ -75,30 +75,32 @@ def rock_paper_scissors():
     player_name = input(Fore.GREEN + "Enter your name: ").strip()
     if not player_name:
         player_name = "Player"
-
-    player_score = 0
-    ai_score = 0
-    
-    rules()
     
     while True:
-        player_choice = player_move()
-        ai_choice = ai_move()
+        player_score = 0
+        ai_score = 0
+        game_on = True
+        rules()
+        
+        while game_on:
+            player_choice = player_move()
+            ai_choice = ai_move()
 
-        result = check_win(player_choice, ai_choice)
-        player_score, ai_score = score(player_score, ai_score, result)
+            result = check_win(player_choice, ai_choice)
+            player_score, ai_score = score(player_score, ai_score, result)
 
-        print(f"Player's score:  {player_score}")
-        print(f"Ai's score: {ai_score}")
+            print(f"Player's score:  {player_score}")
+            print(f"Ai's score: {ai_score}")
 
-        if max_points(player_score, ai_score):
+            if max_points(player_score, ai_score):
+                game_on = False
+
+        play_again = input("Do you want to play again? (yes/no): ").lower()
+        if play_again == "yes":
+            game_on = True
+        else:
+            print("Thank you for playing!")
             break
-
-    play_again = input("Do you want to play again? (yes/no): ").lower()
-    if play_again == "yes":
-        rock_paper_scissors()
-    else:
-        print("Thank you for playing!")
 
 if __name__ == "__main__":
     rock_paper_scissors()
