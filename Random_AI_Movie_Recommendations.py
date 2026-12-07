@@ -1,4 +1,4 @@
-import time, random, pandas as pd
+import time, pandas as pd
 from textblob import TextBlob
 from colorama import init, Fore
 init(autoreset=True)
@@ -12,7 +12,6 @@ except FileNotFoundError:
 genres = sorted({g.strip() for xs in df["Genre"].dropna().str.split(", ") for g in xs})
 
 def random_choice():
-    random.choice(url)
     print(Fore.YELLOW + f"\n🍿 Randomized Movie Recommendations for {name}:")
     print(Fore.BLUE + "\n🔍 Let's find the perfect movie for you!\n")
     genre = None
