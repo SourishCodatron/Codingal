@@ -8,7 +8,7 @@ def reader():
         print(f"Error: ERROR 404 at {image}")
         return
     else:
-        print("Original image loaded successfully.")
+        print("Original image loaded.")
 
 
     sizes = {
