@@ -4,7 +4,6 @@ import numpy as np
 
 image = cv2.imread(r'Pictures\WIN_20240706_17_03_26_Pro.jpg')
 
-
 grey_img = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 plt.imshow(grey_img, cmap= 'grey')
 plt.title("Greyscale Image")
