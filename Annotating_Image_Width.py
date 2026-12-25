@@ -1,6 +1,6 @@
 import cv2
 import matplotlib.pyplot as plt
-#width: 1280
+
 image = cv2.imread(r'C:\users\aniru\OneDrive\Documents\Sourish\Documents\Codingal\Pictures\WIN_20240706_17_03_26_Pro.jpg')
 
 cv2.arrowedLine(image, (1261, 690), (6, 690), (255, 43, 56), 3, tipLength=0.03)
